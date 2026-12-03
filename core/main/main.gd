@@ -34,6 +34,12 @@ func _ready() -> void:
 		world.add_child(companion)
 	var chase_guide: Node2D = AN_CHASE_GUIDE_SCRIPT.new()
 	world.add_child(chase_guide)
+	if SaveManager.has_pending_load():
+		var saved_player := SaveManager.consume_pending_load()
+		load_saved_map(saved_player)
+		SaveManager.notify_load_finished()
+		return
+
 	var is_ch0 := start_map != null and start_map.resource_path.ends_with("phong_minh_o_thanh_pho.tscn")
 	var is_ch1_morning := start_map != null and start_map.resource_path.ends_with("phong_ngu_minh.tscn")
 	GameState.chapter = 0 if is_ch0 else 1
@@ -53,9 +59,34 @@ func load_map(scene: PackedScene, spawn: String = "") -> void:
 		companion.get_node("Follower").snap_behind()
 
 
+## SaveManager gọi hàm này để nạp đúng map và đặt Minh về đúng vị trí đã lưu.
+func load_saved_map(player_info: Dictionary) -> void:
+	var map_id := String(player_info.get("map", ""))
+	var path := SceneManager.MAP_PATH % [map_id, map_id]
+	if not ResourceLoader.exists(path):
+		push_error("Main.load_saved_map: không tìm thấy map '%s'" % path)
+		load_map(start_map)
+		return
+	var spawn := String(player_info.get("spawn", ""))
+	load_map(load(path) as PackedScene, spawn)
+	var pos_arr: Variant = player_info.get("pos", [])
+	if pos_arr is Array and (pos_arr as Array).size() >= 2:
+		player.global_position = Vector2(float(pos_arr[0]), float(pos_arr[1]))
+		player.velocity = Vector2.ZERO
+	if player_info.has("flip_h") and player.anim:
+		player.anim.flip_h = bool(player_info["flip_h"])
+	if player.camera:
+		player.camera.reset_smoothing()
+	if companion:
+		companion.get_node("Follower").snap_behind()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	# Phím thử (chỉ bản debug): F2 bật / tắt An đi theo.
-	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo \
-			and event.physical_keycode == KEY_F2:
-		GameState.npc_set("an", "following", not GameState.npc_get("an", "following", false))
-		get_viewport().set_input_as_handled()
+	# Phím thử (chỉ bản debug): F2 bật / tắt An đi theo, F9 lưu game thủ công.
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode == KEY_F2:
+			GameState.npc_set("an", "following", not GameState.npc_get("an", "following", false))
+			get_viewport().set_input_as_handled()
+		elif event.physical_keycode == KEY_F9:
+			SaveManager.save_game(true)
+			get_viewport().set_input_as_handled()
