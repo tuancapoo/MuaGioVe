@@ -10,6 +10,7 @@ var _root: Control
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 60
 	_box = VBoxContainer.new()
 	_box.alignment = BoxContainer.ALIGNMENT_BEGIN

@@ -7,6 +7,7 @@ signal closed
 
 const SETTINGS_PATH := "user://settings.cfg"
 const FONT := preload("res://assets/fonts/vt323_regular.ttf")
+const CONTROLS_POPUP := preload("res://ui/hud/controls_popup.gd")
 
 const COL_BG_DIM := Color(0.0, 0.0, 0.0, 0.78)
 const COL_PANEL_BG := Color(0.07, 0.06, 0.1, 0.96)
@@ -20,7 +21,11 @@ var _value_labels: Dictionary = {}   # key -> Label
 var _fullscreen_cb: CheckBox
 var _gentle_cb: CheckBox
 var _na_still_cb: CheckBox
+var _controls_btn: Button
 var _back_btn: Button
+var _main_panel: PanelContainer
+var _controls_panel: PanelContainer
+var _controls_close_btn: Button
 var _loading := false
 
 
@@ -78,12 +83,20 @@ func _ready() -> void:
 
 func open() -> void:
 	_sync_from_config()
+	if _controls_panel:
+		_controls_panel.hide()
+	if _main_panel:
+		_main_panel.show()
 	show()
 	if _sliders.has("master"):
 		(_sliders["master"] as Control).grab_focus()
 
 
 func close() -> void:
+	if _controls_panel:
+		_controls_panel.hide()
+	if _main_panel:
+		_main_panel.show()
 	hide()
 	closed.emit()
 
@@ -92,7 +105,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
 	if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"cancel") or event.is_action_pressed(&"pause"):
-		close()
+		if _controls_panel and _controls_panel.visible:
+			_close_controls_guide()
+		else:
+			close()
 		get_viewport().set_input_as_handled()
 
 
@@ -106,14 +122,14 @@ func _build_ui() -> void:
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(760, 0)
-	panel.add_theme_stylebox_override(&"panel", _make_box(COL_PANEL_BG, COL_GOLD, 4, 12, 36))
-	center.add_child(panel)
+	_main_panel = PanelContainer.new()
+	_main_panel.custom_minimum_size = Vector2(760, 0)
+	_main_panel.add_theme_stylebox_override(&"panel", _make_box(COL_PANEL_BG, COL_GOLD, 4, 12, 36))
+	center.add_child(_main_panel)
 
 	var root_vb := VBoxContainer.new()
 	root_vb.add_theme_constant_override(&"separation", 18)
-	panel.add_child(root_vb)
+	_main_panel.add_child(root_vb)
 
 	var title := _make_label("CÀI ĐẶT", 60, COL_GOLD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -138,10 +154,16 @@ func _build_ui() -> void:
 
 	root_vb.add_child(_make_separator())
 
-	# --- Nút Quay lại ---
+	# --- Nút Hướng dẫn nút chơi & Quay lại ---
 	var btn_box := HBoxContainer.new()
 	btn_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	btn_box.add_theme_constant_override(&"separation", 20)
 	root_vb.add_child(btn_box)
+
+	_controls_btn = _make_button("Hướng dẫn nút chơi")
+	_controls_btn.custom_minimum_size = Vector2(320, 58)
+	_controls_btn.pressed.connect(_open_controls_guide)
+	btn_box.add_child(_controls_btn)
 
 	_back_btn = _make_button("Quay lại")
 	_back_btn.pressed.connect(close)
@@ -150,6 +172,50 @@ func _build_ui() -> void:
 	var hint := _make_label("↑/↓ Chọn  ·  ←/→ Điều chỉnh  ·  Esc Quay lại", 30, COL_MUTED)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root_vb.add_child(hint)
+
+	# --- Bảng phụ: Hướng dẫn nút chơi ---
+	_controls_panel = PanelContainer.new()
+	_controls_panel.custom_minimum_size = Vector2(740, 0)
+	_controls_panel.add_theme_stylebox_override(&"panel", _make_box(COL_PANEL_BG, COL_GOLD, 4, 12, 32))
+	_controls_panel.hide()
+	center.add_child(_controls_panel)
+
+	var ctrl_vb := VBoxContainer.new()
+	ctrl_vb.add_theme_constant_override(&"separation", 12)
+	_controls_panel.add_child(ctrl_vb)
+
+	var ctrl_title := _make_label("HƯỚNG DẪN NÚT CHƠI", 54, COL_GOLD)
+	ctrl_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ctrl_vb.add_child(ctrl_title)
+
+	ctrl_vb.add_child(_make_separator())
+	CONTROLS_POPUP.build_controls_grid(ctrl_vb)
+	ctrl_vb.add_child(_make_separator())
+
+	var ctrl_btn_box := CenterContainer.new()
+	ctrl_vb.add_child(ctrl_btn_box)
+
+	_controls_close_btn = _make_button("Đóng")
+	_controls_close_btn.pressed.connect(_close_controls_guide)
+	ctrl_btn_box.add_child(_controls_close_btn)
+
+
+func _open_controls_guide() -> void:
+	if _main_panel:
+		_main_panel.hide()
+	if _controls_panel:
+		_controls_panel.show()
+	if _controls_close_btn:
+		_controls_close_btn.grab_focus()
+
+
+func _close_controls_guide() -> void:
+	if _controls_panel:
+		_controls_panel.hide()
+	if _main_panel:
+		_main_panel.show()
+	if _controls_btn:
+		_controls_btn.grab_focus()
 
 
 func _add_slider_row(parent: VBoxContainer, key: String, label_text: String, bus_name: StringName) -> void:

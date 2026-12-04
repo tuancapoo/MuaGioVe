@@ -36,6 +36,8 @@ func _start_ambience() -> void:
 	_ambience_player = AudioStreamPlayer.new()
 	_ambience_player.name = "Ambience"
 	_ambience_player.stream = ambience
+	if AudioServer.get_bus_index(&"Ambience") != -1:
+		_ambience_player.bus = &"Ambience"
 	_ambience_player.volume_db = -60.0
 	add_child(_ambience_player)
 	_ambience_player.play()

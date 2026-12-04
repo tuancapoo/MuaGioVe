@@ -14,6 +14,8 @@ const UI_SCRIPTS := [
 	preload("res://ui/hud/toast.gd"),                   # thông báo góc màn hình
 	preload("res://ui/hud/quest_hud.gd"),               # ô nhiệm vụ góc trên trái
 	preload("res://ui/mash_bar/mash_bar.gd"),           # thanh "bấm E liên tục" (hái dưa…)
+	preload("res://ui/hud/controls_popup.gd"),          # hướng dẫn nút chơi (H)
+	preload("res://ui/menu/pause_menu.gd"),             # menu tạm dừng (Esc)
 ]
 const AN_CHASE_GUIDE_SCRIPT := preload("res://gameplay/companion/an_chase_guide.gd")
 
