@@ -118,7 +118,8 @@ func _run_ending() -> void:
 	GameState.set_flag(FLAG_CH1_COMPLETE, true)
 	GameState.chapter = 2
 	GameState.day = 2
-	GameState.time = "morning"
+	GameState.time_of_day = GameState.DayPart.MORNING
+	GameState.npc_set("an", "following", false)
 
 	await get_tree().create_timer(0.4).timeout
 	if not is_inside_tree():

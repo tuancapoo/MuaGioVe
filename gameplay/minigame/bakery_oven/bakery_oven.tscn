@@ -1,0 +1,476 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/minigame/bakery_oven/bakery_oven.gd" id="1_oven"]
+[ext_resource type="FontFile" path="res://assets/fonts/vt323_regular.ttf" id="Font_vt"]
+[ext_resource type="Texture2D" path="res://assets/items/banh_tet.png" id="Tex_banh"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/village.mp3" id="A_amb"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fishing/cast.wav" id="A_wood"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fishing/reel_tick.wav" id="A_vent"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fishing/miss.wav" id="A_warn"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fishing/catch.wav" id="A_win"]
+
+[sub_resource type="StyleBoxFlat" id="Box_dark"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07, 0.06, 0.1, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.78, 0.35, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Box_btn"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.15, 0.13, 0.21, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.78, 0.35, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="BakeryOvenMinigame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_oven")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.14, 0.10, 0.09, 1)
+
+[node name="WorldViewport" type="Node2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+
+[node name="SceneCanvas" type="Node2D" parent="WorldViewport"]
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeftPanel" type="PanelContainer" parent="HUD"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 590.0
+offset_bottom = 205.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopLeftPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="TitleRow" type="HBoxContainer" parent="HUD/TopLeftPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="BanhIcon" type="TextureRect" parent="HUD/TopLeftPanel/VBox/TitleRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("Tex_banh")
+stretch_mode = 5
+
+[node name="TimerLabel" type="Label" parent="HUD/TopLeftPanel/VBox/TitleRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 46
+text = "Còn lại: 02:00"
+
+[node name="TempLabel" type="Label" parent="HUD/TopLeftPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.96, 0.58, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 36
+text = "Nhiệt độ: 180°C (Tối ưu)"
+
+[node name="StageLabel" type="Label" parent="HUD/TopLeftPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.90, 0.98, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 30
+text = "Giai đoạn 1/3 · Yên gió"
+
+[node name="OptimalLabel" type="Label" parent="HUD/TopLeftPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.48, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 28
+text = "Giữ vùng tối ưu: 100% (Mục tiêu ≥ 80%)"
+
+[node name="TopRightBar" type="HBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -740.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 90.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="GuideButton" type="Button" parent="HUD/TopRightBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("Box_btn")
+text = "[H] Hướng dẫn"
+
+[node name="RestartButton" type="Button" parent="HUD/TopRightBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("Box_btn")
+text = "[Giữ R] Làm lại"
+
+[node name="PauseButton" type="Button" parent="HUD/TopRightBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("Box_btn")
+text = "[Esc]"
+
+[node name="ControlsPanel" type="PanelContainer" parent="HUD"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 224.0
+offset_right = 410.0
+offset_bottom = 396.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/ControlsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AddWoodButton" type="Button" parent="HUD/ControlsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Thêm củi (+30°C) [E / W / A]"
+
+[node name="VentValueLabel" type="Label" parent="HUD/ControlsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.92, 1, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 32
+text = "Cửa gió: 0%  [A / D chỉnh]"
+
+[node name="VentSlider" type="HSlider" parent="HUD/ControlsPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 0
+max_value = 100.0
+step = 5.0
+
+[node name="RestartBar" type="ProgressBar" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -340.0
+offset_top = 100.0
+offset_right = -32.0
+offset_bottom = 124.0
+grow_horizontal = 0
+mouse_filter = 2
+show_percentage = false
+
+[node name="FeedbackPanel" type="PanelContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -104.0
+offset_right = 560.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="FeedbackLabel" type="Label" parent="HUD/FeedbackPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+text = "Bà Sáu: Giữ lửa lò trong vùng xanh [160°C – 200°C] tới khi bánh chín nha con!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="GuideOverlay" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -255.0
+offset_right = 480.0
+offset_bottom = 255.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/GuideOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Header" type="Label" parent="HUD/GuideOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 54
+text = "Trông lò bánh của bà Sáu"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="HUD/GuideOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+text = "1. Theo dõi cột nhiệt kế bên phải lò bánh trong suốt 2 phút nướng.
+2. Giữ nhiệt độ trong vùng xanh [160°C – 200°C] (tránh vượt ra ngoài [140°C – 220°C] quá 8 giây liên tục).
+3. Thêm củi [Click đống củi / E / W / A]: tăng +30°C sau 1,5 giây trễ.
+4. Kéo cửa gió [A/D / Analog / Thanh trượt]: làm nguội lò sau 1,0 giây trễ.
+• Lưu ý: Quan sát cây và gió ngoài cửa sổ ở giai đoạn 2 & 3 để điều chỉnh kịp lúc!"
+autowrap_mode = 2
+
+[node name="GuideStartButton" type="Button" parent="HUD/GuideOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Bắt đầu trông lò [E / Click / A]"
+
+[node name="PauseOverlay" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -190.0
+offset_right = 260.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PauseOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/PauseOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 50
+text = "Tạm dừng"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Tiếp tục"
+
+[node name="PauseGuideButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Xem hướng dẫn"
+
+[node name="PauseRestartButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Chơi lại từ đầu"
+
+[node name="PauseExitButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Rời bếp bà Sáu"
+
+[node name="WinOverlay" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -180.0
+offset_right = 380.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/WinOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="WinTitle" type="Label" parent="HUD/WinOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 54
+text = "Mẻ bánh hoàn thành!"
+horizontal_alignment = 1
+
+[node name="WinSummaryLabel" type="Label" parent="HUD/WinOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 36
+text = "Mẻ bánh tét của Bà Sáu đã chín dẻo thơm!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/WinOverlay/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="WinFinishButton" type="Button" parent="HUD/WinOverlay/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Hoàn thành [E / A]"
+
+[node name="WinReplayButton" type="Button" parent="HUD/WinOverlay/VBox/Buttons"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Chơi lại"
+
+[node name="RestartFade" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("A_amb")
+volume_db = -12.0
+
+[node name="SfxWood" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("A_wood")
+volume_db = -5.0
+
+[node name="SfxVent" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("A_vent")
+volume_db = -8.0
+
+[node name="SfxWarn" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("A_warn")
+volume_db = -6.0
+
+[node name="SfxWin" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("A_win")
+volume_db = -4.0

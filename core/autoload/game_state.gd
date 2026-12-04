@@ -29,6 +29,27 @@ var wind_seeds: int = 0
 var inventory: Dictionary = {}
 
 
+func _ready() -> void:
+	EventBus.minigame_finished.connect(_on_minigame_finished)
+
+
+func _on_minigame_finished(minigame_id: String, result: Dictionary) -> void:
+	if not bool(result.get("success", false)):
+		return
+	match minigame_id:
+		"bakery_oven":
+			set_flag("ch2.bakery_done", true)
+			set_flag("ch2.met_ba_sau", true)
+		"coconut_kite":
+			set_flag("ch2.kite_rescued", true)
+			set_flag("ch2.met_be_tam", true)
+		"kite_flying":
+			set_flag("ch2.kite_flown", true)
+			if bool(result.get("challenge_mode", false)) and not has_flag("achievement.bac_thay_gio"):
+				set_flag("achievement.bac_thay_gio", true)
+				EventBus.toast_requested.emit("Mở khóa thành tích: Bậc thầy gió!")
+
+
 # --- Thời gian ------------------------------------------------------------------
 
 ## Dùng trong .dialogue: if time == "evening"

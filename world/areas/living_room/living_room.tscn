@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://core/components/interactable.gd" id="I_interact"]
 [ext_resource type="Script" path="res://world/areas/living_room/living_room_cabinet.gd" id="LR_cabinet"]
 [ext_resource type="Script" path="res://world/areas/living_room/chapter1_ending.gd" id="LR_ch1_end"]
+[ext_resource type="Script" path="res://world/areas/living_room/chapter2_ending.gd" id="LR_ch2_end"]
 [ext_resource type="PackedScene" path="res://narrative/npc/characters/ong_noi/ong_noi.tscn" id="NPC_ongnoi"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
@@ -82,7 +83,7 @@ position = Vector2(80, 345)
 [node name="OngNoi" parent="NPCs" instance=ExtResource("NPC_ongnoi")]
 position = Vector2(485.0, 303.0)
 scale = Vector2(1.333333, 1.333333)
-appear_condition = "chapter == 1 and has_flag('ch1.melon_carry_done')"
+appear_condition = "(chapter == 1 and has_flag('ch1.melon_carry_done')) or (chapter == 2 and not has_flag('ch2.ending_done'))"
 
 [node name="Objects" type="Node2D" parent="." unique_id=665314350]
 
@@ -100,6 +101,9 @@ script = ExtResource("LR_cabinet")
 
 [node name="Chapter1Ending" type="Node" parent="."]
 script = ExtResource("LR_ch1_end")
+
+[node name="Chapter2Ending" type="Node" parent="."]
+script = ExtResource("LR_ch2_end")
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=597905392]
 

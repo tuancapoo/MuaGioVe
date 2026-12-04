@@ -17,6 +17,11 @@
 [ext_resource type="Script" path="res://world/transitions/map_exit.gd" id="T_exit"]
 [ext_resource type="Script" path="res://world/transitions/door.gd" id="T_door"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/summer_field.mp3" id="A_amb"]
+[ext_resource type="PackedScene" path="res://narrative/npc/characters/be_tam/be_tam.tscn" id="N_betam"]
+[ext_resource type="PackedScene" path="res://gameplay/minigame/minigame_spot.tscn" id="MG_spot"]
+[ext_resource type="Script" path="res://world/areas/field/coconut_tree_prop.gd" id="S_coconut"]
+[ext_resource type="Texture2D" path="res://assets/objects/cay_dua_mac_dieu.png" id="T_dua_stuck"]
+[ext_resource type="Texture2D" path="res://assets/objects/cay_dua_sach.png" id="T_dua_clean"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
 size = Vector2(4608, 40)
@@ -101,7 +106,33 @@ position = Vector2(160, 320)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1886096165]
 
+[node name="BeTam" parent="NPCs" instance=ExtResource("N_betam")]
+position = Vector2(3690, 314)
+appear_condition = "chapter >= 2 and not has_flag('ch2.kite_rescued')"
+
 [node name="Objects" type="Node2D" parent="." unique_id=701000574]
+
+[node name="CoconutTreeProp" type="Node2D" parent="Objects"]
+z_index = -1
+position = Vector2(3790, 206)
+script = ExtResource("S_coconut")
+
+[node name="StuckSprite" type="Sprite2D" parent="Objects/CoconutTreeProp"]
+texture_filter = 1
+texture = ExtResource("T_dua_stuck")
+
+[node name="CleanSprite" type="Sprite2D" parent="Objects/CoconutTreeProp"]
+visible = false
+texture_filter = 1
+texture = ExtResource("T_dua_clean")
+
+[node name="CoconutKiteSpot" parent="Objects" instance=ExtResource("MG_spot")]
+position = Vector2(3790, 314)
+minigame_id = "coconut_kite"
+active_when = "chapter >= 2 and not has_flag('ch2.kite_rescued')"
+play_in_map = false
+prompt_text = "Gỡ diều trên ngọn dừa"
+prompt_offset = Vector2(0, -108)
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=803744164]
 

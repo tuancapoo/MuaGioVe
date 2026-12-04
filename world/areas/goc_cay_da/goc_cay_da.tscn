@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/village.mp3" id="A_amb"]
 [ext_resource type="PackedScene" path="res://narrative/npc/characters/ong_noi/ong_noi.tscn" id="N_ongnoi"]
 [ext_resource type="PackedScene" path="res://narrative/npc/characters/bo/bo.tscn" id="N_bo"]
+[ext_resource type="PackedScene" path="res://narrative/npc/characters/chu_muoi/chu_muoi.tscn" id="N_chumuoi"]
 [ext_resource type="Script" path="res://world/areas/goc_cay_da/bus_arrival.gd" id="S_arrival"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
@@ -133,6 +134,10 @@ appear_condition = "has_flag('ch0.bus_arriving') or (has_flag('ch0.arrived_villa
 [node name="Bo" parent="NPCs" instance=ExtResource("N_bo")]
 position = Vector2(500, 330)
 appear_condition = "has_flag('ch0.bus_arriving')"
+
+[node name="ChuMuoi" parent="NPCs" instance=ExtResource("N_chumuoi")]
+position = Vector2(675, 330)
+appear_condition = "chapter >= 2"
 
 [node name="Objects" type="Node2D" parent="."]
 

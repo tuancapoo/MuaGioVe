@@ -1,0 +1,57 @@
+# Hội thoại của Bà Sáu Bánh (Chương 2 - Mini-game 2.2: Trông lò bánh)
+
+~ start
+if chapter < 2:
+	=> idle_early
+elif not has_flag("ch2.met_ba_sau"):
+	=> first_meet
+elif not has_flag("ch2.bakery_done"):
+	=> ask_watch_oven
+else:
+	=> after_bakery
+
+~ idle_early
+Bà Sáu Bánh: Mới về quê hả cháu? Khi nào rảnh ghé ngoại ăn bánh ú nghen.
+=> END
+
+~ first_meet
+Bà Sáu Bánh: Minh hả con? Ghé đây, ngoại mới gói mẻ bánh tét còn nóng nè!
+An: Ngoại Sáu ơi, bạn Minh cháu ông Tư mới ra xóm chào mọi người đó ngoại.
+Bà Sáu Bánh: Trời ơi dễ thương quá, đứng thẳng lưng lên coi nào cháu!
+- Dạ cháu chào ngoại Sáu ạ.
+	Bà Sáu Bánh: Ngoan quá chừng! Thấy con cười nhẹ vậy là ngoại mừng rồi.
+- Dạ... cháu mới ra làm quen xóm mình.
+	Bà Sáu Bánh: Đừng ngại nghen con, cả xóm này quen biết nhau hết trơn à.
+do set_flag("ch2.met_ba_sau", true)
+Bà Sáu Bánh: À đúng rồi! Ngoại đang nấu mẻ bánh tét mà phải chạy qua vườn hái thêm ít lá chuối.
+Bà Sáu Bánh: Con trông giùm ngoại cái lò bánh trong 2 phút được hông Minh?
+- Dạ được, để cháu trông lò giúp ngoại!
+	Bà Sáu Bánh: Nhớ giữ nhiệt độ trong vùng xanh, thấy gió nổi thì chỉnh cửa gió nha con!
+	do set_flag("ch2.bakery_accepted", true)
+	do MinigameManager.start("bakery_oven", {"duration": 120.0})
+- Để cháu xem thử cái lò trước đã ạ.
+	Bà Sáu Bánh: Ừa, chừng nào sẵn sàng con bấm vào lò bánh hoặc nói ngoại nghe!
+	do set_flag("ch2.bakery_accepted", true)
+=> END
+
+~ ask_watch_oven
+Bà Sáu Bánh: Mẻ bánh đang sôi trong nồi đó con. Con trông lò giúp ngoại nghen?
+- Dạ để cháu trông lò bánh ngay!
+	do MinigameManager.start("bakery_oven", {"duration": 120.0})
+- Cháu chuẩn bị chút rồi làm liền ạ.
+	Bà Sáu Bánh: Đừng để lửa nguội lâu quá nghe con!
+=> END
+
+~ after_bakery
+if not has_flag("ch2.bakery_thanked"):
+	Bà Sáu Bánh: Trời ơi, bánh chín dẻo thơm lừng luôn nè Minh!
+	Bà Sáu Bánh: Cảm ơn con nhiều lắm nghen. Ngoại biếu con đòn bánh tét mang về ăn với ông nội!
+	An: Ngon quá ngoại ơi! Minh khéo tay ghê luôn!
+	do set_flag("ch2.bakery_thanked", true)
+else:
+	Bà Sáu Bánh: Đòn bánh tét thơm ngon quá hén? Con rảnh thì phụ ngoại coi mẻ mới cũng được nè!
+	- Cháu muốn trông lò bánh thêm lần nữa!
+		do MinigameManager.start("bakery_oven", {"duration": 120.0})
+	- Dạ để lát cháu ghé lại ngoại nha.
+		Bà Sáu Bánh: Đi chơi với bé An vui vẻ nghe hai đứa!
+=> END

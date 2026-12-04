@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://clv748pf7rc3o"
+path="res://.godot/imported/be_tam.dialogue-67c2251253350271bba034913fc89fa9.tres"
+
+[deps]
+
+source_file="res://data/dialogues/be_tam.dialogue"
+dest_files=["res://.godot/imported/be_tam.dialogue-67c2251253350271bba034913fc89fa9.tres"]
+
+[params]
+
+defaults=true

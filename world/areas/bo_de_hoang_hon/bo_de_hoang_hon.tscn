@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://cq4wgersk313w" path="res://assets/maps/bo_de_hoang_hon/90_Tien_canh_truoc_duong.png" id="L09"]
 [ext_resource type="Script" uid="uid://dqygk1gs7fmjq" path="res://world/transitions/map_exit.gd" id="T_exit"]
 [ext_resource type="Shader" uid="uid://d36163wfy83f4" path="res://world/effects/water.gdshader" id="W_shader"]
+[ext_resource type="PackedScene" path="res://narrative/npc/characters/be_tam/be_tam.tscn" id="N_betam"]
+[ext_resource type="PackedScene" path="res://gameplay/minigame/minigame_spot.tscn" id="MG_spot"]
 
 [sub_resource type="ShaderMaterial" id="W_lake"]
 shader = ExtResource("W_shader")
@@ -159,7 +161,19 @@ position = Vector2(110, 316)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1372872119]
 
+[node name="BeTam" parent="NPCs" instance=ExtResource("N_betam")]
+position = Vector2(560, 316)
+appear_condition = "chapter >= 2 and has_flag('ch2.kite_rescued')"
+
 [node name="Objects" type="Node2D" parent="." unique_id=1239892026]
+
+[node name="KiteFlyingSpot" parent="Objects" instance=ExtResource("MG_spot")]
+position = Vector2(648, 316)
+minigame_id = "kite_flying"
+active_when = "chapter >= 2 and has_flag('ch2.kite_rescued')"
+play_in_map = false
+prompt_text = "Thả diều bên bờ đê"
+prompt_offset = Vector2(0, -82)
 
 [node name="Collectibles" type="Node2D" parent="." unique_id=1535522919]
 

@@ -1,0 +1,59 @@
+# Hội thoại của Bé Tám và đám trẻ (Chương 2 - Gỡ diều & Thả diều)
+
+~ start
+if chapter < 2:
+	=> idle_early
+elif current_map == "bo_de_hoang_hon":
+	=> dyke_talk
+else:
+	=> field_talk
+
+~ idle_early
+Bé Tám: Anh Minh ơi, chừng nào rảnh đi thả diều với tụi em nghen!
+=> END
+
+~ field_talk
+if not has_flag("ch2.met_be_tam"):
+	Bé Tám: Anh Minh! Chị An ơi! Cứu tụi em với!!
+	An: Ủa sao la làng vậy Tám?
+	Bé Tám: Cánh diều tụi em mới dán bị gió thổi mắc tít trên ngọn dừa kia kìa!
+	Minh: (Cao quá... nhưng chắc dùng cây sào với dây thừng gỡ xuống được.)
+	do set_flag("ch2.met_be_tam", true)
+	Bé Tám: Anh Minh giúp tụi em lấy diều xuống nha, kẻo gió mạnh nó rách mất!
+	- Để anh thử gỡ diều xuống cho!
+		do MinigameManager.start("coconut_kite")
+	- Đợi anh chuẩn bị một chút nha.
+		Bé Tám: Dạ! Anh đứng gần gốc dừa bấm [E] để gỡ diều nghen anh!
+elif not has_flag("ch2.kite_rescued"):
+	Bé Tám: Cánh diều còn mắc trên ngọn dừa kìa anh Minh! Anh gỡ giúp tụi em nha!
+	- Gỡ diều ngay!
+		do MinigameManager.start("coconut_kite")
+	- Chờ anh chút nhé.
+		Bé Tám: Dạ tụi em chờ anh nè!
+elif not has_flag("ch2.kite_flown"):
+	Bé Tám: Hay quá anh Minh ơi! Diều còn nguyên vẹn luôn nè!
+	Bé Tám: Tụi em chạy ra Bờ đê hoàng hôn bên phải trước đây, anh Minh với chị An ra thả diều chung nghen!
+else:
+	Bé Tám: Bữa nay thả diều vui quá trời luôn anh Minh ơi!
+=> END
+
+~ dyke_talk
+if not has_flag("ch2.kite_rescued"):
+	Bé Tám: Diều của tụi em bị mắc trên cây dừa ngoài cánh đồng mất rồi...
+elif not has_flag("ch2.kite_flown"):
+	Bé Tám: Anh Minh với chị An ra tới Bờ đê hoàng hôn rồi nè!
+	An: Gió chiều nay đẹp lắm Minh ơi! Tụi mình thả diều chung đi!
+	- Thả diều thôi!
+		do MinigameManager.start("kite_flying", {"challenge_mode": false})
+	- Để mình ngắm gió thêm xíu đã.
+		Bé Tám: Chừng nào sẵn sàng anh bấm vào chỗ thả diều hoặc gọi em nha!
+else:
+	Bé Tám: Cánh diều bay cao tít trên trời đẹp quá anh Minh ơi!
+	Bé Tám: Anh muốn thi thử thả diều gió mạnh (Chế độ Thử thách) với tụi em không?
+	- Chơi lại thả diều (Chuẩn)
+		do MinigameManager.start("kite_flying", {"challenge_mode": false})
+	- Thách đấu gió mạnh! (Bậc thầy gió)
+		do MinigameManager.start("kite_flying", {"challenge_mode": true})
+	- Thôi, hẹn tụi em bữa khác nha!
+		Bé Tám: Dạ! Khi nào rảnh anh ra bờ đê chơi với tụi em tiếp nghen!
+=> END

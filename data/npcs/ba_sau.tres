@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://narrative/npc/npc_data.gd" id="1_data"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/ba_sau/ba_sau_frames.tres" id="2_frames"]
+[ext_resource type="Resource" path="res://data/dialogues/ba_sau.dialogue" id="3_dialogue"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"ba_sau"
+display_name = "Bà Sáu Bánh"
+dialogue_color = Color(0.86, 0.62, 0.42, 1)
+sprite_frames = ExtResource("2_frames")
+dialogue = ExtResource("3_dialogue")
+speech_height = 120.0

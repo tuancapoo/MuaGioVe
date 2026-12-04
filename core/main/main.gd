@@ -9,13 +9,13 @@ extends Node2D
 
 ## Giao diện tạo sẵn khi vào game (không đặt trong main.tscn để tránh sửa chung 1 scene)
 const UI_SCRIPTS := [
-	preload("res://ui/action_wheel/action_wheel.gd"),   # vòng chọn Xem / Nhặt / Dùng đồ
-	preload("res://ui/inventory/inventory_panel.gd"),   # Túi đồ (Tab)
-	preload("res://ui/hud/toast.gd"),                   # thông báo góc màn hình
-	preload("res://ui/hud/quest_hud.gd"),               # ô nhiệm vụ góc trên trái
-	preload("res://ui/mash_bar/mash_bar.gd"),           # thanh "bấm E liên tục" (hái dưa…)
-	preload("res://ui/hud/controls_popup.gd"),          # hướng dẫn nút chơi (H)
-	preload("res://ui/menu/pause_menu.gd"),             # menu tạm dừng (Esc)
+	preload("res://ui/action_wheel/action_wheel.gd"), # vòng chọn Xem / Nhặt / Dùng đồ
+	preload("res://ui/inventory/inventory_panel.gd"), # Túi đồ (Tab)
+	preload("res://ui/hud/toast.gd"), # thông báo góc màn hình
+	preload("res://ui/hud/quest_hud.gd"), # ô nhiệm vụ góc trên trái
+	preload("res://ui/mash_bar/mash_bar.gd"), # thanh "bấm E liên tục" (hái dưa…)
+	preload("res://ui/hud/controls_popup.gd"), # hướng dẫn nút chơi (H)
+	preload("res://ui/menu/pause_menu.gd"), # menu tạm dừng (Esc)
 ]
 const AN_CHASE_GUIDE_SCRIPT := preload("res://gameplay/companion/an_chase_guide.gd")
 
