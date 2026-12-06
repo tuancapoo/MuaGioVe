@@ -62,7 +62,15 @@ func _refresh() -> void:
 	if _panel == null:
 		return
 
-	if GameState.chapter != 1 or MinigameManager.is_running():
+	if MinigameManager.is_running():
+		_panel.hide()
+		return
+
+	if GameState.chapter == 2:
+		_refresh_chapter2()
+		return
+
+	if GameState.chapter != 1:
 		_panel.hide()
 		return
 
@@ -98,6 +106,28 @@ func _refresh() -> void:
 		_show_quest("Câu cá", "Câu 5 con cá (%d/%d)" % [fish_count, FISH_TARGET])
 		return
 
+	_panel.hide()
+
+
+func _refresh_chapter2() -> void:
+	if not GameState.has_flag("ch2.morning_done") and GameState.current_map == "phong_ngu_minh":
+		_panel.hide()
+		return
+	if not GameState.has_flag("ch2.met_ong_morning"):
+		_show_quest("Chào buổi sáng", "Ra phòng khách gặp Ông Nội")
+		return
+	if not GameState.has_flag("ch2.bakery_done"):
+		_show_quest("Một vòng quanh làng", "Ra xóm gặp An và trông lò bánh giúp Bà Sáu")
+		return
+	if not GameState.has_flag("ch2.kite_rescued"):
+		_show_quest("Cánh diều mắc cây dừa", "Ghé Chú Mười ở Cây Đa, rồi ra Đồng giúp Bé Tám")
+		return
+	if not GameState.has_flag("ch2.kite_flown"):
+		_show_quest("Thả diều chiều lộng gió", "Đi sang Bờ đê hoàng hôn (mép phải Đồng) thả diều")
+		return
+	if not GameState.has_flag("ch2.ending_done"):
+		_show_quest("Về nhà ăn cơm", "Quay về phòng khách khoe bánh tét với Ông Nội")
+		return
 	_panel.hide()
 
 

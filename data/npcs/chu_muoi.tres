@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NpcData" format=3]
+
+[ext_resource type="Script" path="res://narrative/npc/npc_data.gd" id="1_data"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/chu_muoi/chu_muoi_frames.tres" id="2_frames"]
+[ext_resource type="Resource" path="res://data/dialogues/chu_muoi.dialogue" id="3_dialogue"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"chu_muoi"
+display_name = "Chú Mười"
+dialogue_color = Color(0.78, 0.56, 0.38, 1)
+sprite_frames = ExtResource("2_frames")
+dialogue = ExtResource("3_dialogue")
+speech_height = 122.0

@@ -1,0 +1,484 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gameplay/minigame/kite_flying/kite_flying.gd" id="1_kf"]
+[ext_resource type="FontFile" path="res://assets/fonts/vt323_regular.ttf" id="Font_vt"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/minh/minh_regular_frames.tres" id="F_minh"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/an/an_frames.tres" id="F_an"]
+[ext_resource type="Texture2D" path="res://assets/maps/bo_de_hoang_hon/01_Bau_troi.png" id="L01"]
+[ext_resource type="Texture2D" path="res://assets/maps/bo_de_hoang_hon/02_May.png" id="L02"]
+[ext_resource type="Texture2D" path="res://assets/maps/bo_de_hoang_hon/03_Mat_troi.png" id="L03"]
+[ext_resource type="Texture2D" path="res://assets/maps/bo_de_hoang_hon/04_Mat_nuoc.png" id="L04"]
+[ext_resource type="Texture2D" path="res://assets/maps/bo_de_hoang_hon/05_Bo_xa.png" id="L05"]
+[ext_resource type="Texture2D" path="res://assets/maps/bo_de_hoang_hon/06_Anh_phan_chieu.png" id="L06"]
+[ext_resource type="Texture2D" path="res://assets/maps/bo_de_hoang_hon/07_Bo_de_co.png" id="L07"]
+[ext_resource type="Texture2D" path="res://assets/maps/bo_de_hoang_hon/08_Duong_mon.png" id="L08"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/soft_wind.mp3" id="A_amb"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fishing/na_help.wav" id="A_na"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fishing/miss.wav" id="A_snap"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/fishing/catch.wav" id="A_win"]
+
+[sub_resource type="StyleBoxFlat" id="Box_dark"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07, 0.06, 0.1, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.78, 0.35, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Box_btn"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.15, 0.13, 0.21, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.78, 0.35, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="KiteFlyingMinigame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_kf")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.88, 0.56, 0.34, 1)
+
+[node name="WorldViewport" type="Node2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+
+[node name="DykeScenery" type="Node2D" parent="WorldViewport"]
+position = Vector2(-240, -16)
+
+[node name="01_Bau_troi" type="Sprite2D" parent="WorldViewport/DykeScenery"]
+texture = ExtResource("L01")
+centered = false
+
+[node name="02_May" type="Sprite2D" parent="WorldViewport/DykeScenery"]
+texture = ExtResource("L02")
+centered = false
+
+[node name="03_Mat_troi" type="Sprite2D" parent="WorldViewport/DykeScenery"]
+texture = ExtResource("L03")
+centered = false
+
+[node name="04_Mat_nuoc" type="Sprite2D" parent="WorldViewport/DykeScenery"]
+texture = ExtResource("L04")
+centered = false
+
+[node name="05_Bo_xa" type="Sprite2D" parent="WorldViewport/DykeScenery"]
+texture = ExtResource("L05")
+centered = false
+
+[node name="06_Anh_phan_chieu" type="Sprite2D" parent="WorldViewport/DykeScenery"]
+texture = ExtResource("L06")
+centered = false
+
+[node name="07_Bo_de_co" type="Sprite2D" parent="WorldViewport/DykeScenery"]
+texture = ExtResource("L07")
+centered = false
+
+[node name="08_Duong_mon" type="Sprite2D" parent="WorldViewport/DykeScenery"]
+texture = ExtResource("L08")
+centered = false
+
+[node name="AnSprite" type="AnimatedSprite2D" parent="WorldViewport"]
+texture_filter = 1
+position = Vector2(160, 255)
+sprite_frames = ExtResource("F_an")
+animation = &"Idle"
+
+[node name="MinhSprite" type="AnimatedSprite2D" parent="WorldViewport"]
+texture_filter = 1
+position = Vector2(220, 254)
+sprite_frames = ExtResource("F_minh")
+animation = &"Idle"
+
+[node name="KiteCanvas" type="Node2D" parent="WorldViewport"]
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeftPanel" type="PanelContainer" parent="HUD"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 660.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopLeftPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="TimeLabel" type="Label" parent="HUD/TopLeftPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 42
+text = "Giữ ổn định: 0.0 / 30s"
+
+[node name="AltLabel" type="Label" parent="HUD/TopLeftPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+text = "Độ cao: 9.0m / 15m (Bay lên!)"
+
+[node name="TensionLabel" type="Label" parent="HUD/TopLeftPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.94, 1, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 32
+text = "Căng dây: 10.5 N / 25 N · Thả dây: 15%"
+
+[node name="StageLabel" type="Label" parent="HUD/TopLeftPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.90, 0.82, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 28
+text = "Giai đoạn 1/3 · Gió: 5.0 m/s"
+
+[node name="TopRightBar" type="HBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -830.0
+offset_top = 24.0
+offset_right = -32.0
+offset_bottom = 90.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="NaButton" type="Button" parent="HUD/TopRightBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("Box_btn")
+text = "[Space / X] Nhờ Na"
+
+[node name="GuideButton" type="Button" parent="HUD/TopRightBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("Box_btn")
+text = "[H] Hướng dẫn"
+
+[node name="RestartButton" type="Button" parent="HUD/TopRightBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("Box_btn")
+text = "[Giữ R] Làm lại"
+
+[node name="PauseButton" type="Button" parent="HUD/TopRightBar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("Box_btn")
+text = "[Esc]"
+
+[node name="RestartBar" type="ProgressBar" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -340.0
+offset_top = 100.0
+offset_right = -32.0
+offset_bottom = 124.0
+grow_horizontal = 0
+mouse_filter = 2
+show_percentage = false
+
+[node name="FeedbackPanel" type="PanelContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -104.0
+offset_right = 560.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="FeedbackLabel" type="Label" parent="HUD/FeedbackPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+text = "Bé Na: Chạy lấy đà [A/D] cho diều lên trên 15m, thấy gió giật thì GIỮ [Click/E/W] thả dây nha!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="GuideOverlay" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -245.0
+offset_right = 480.0
+offset_bottom = 245.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/GuideOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Header" type="Label" parent="HUD/GuideOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 54
+text = "Thả diều bên bờ đê"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="HUD/GuideOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 34
+text = "1. Di chuyển [A / D] hoặc [← / →] (Analog trái) chạy lấy đà nâng diều lên độ cao mục tiêu (≥ 15m).
+2. GIỮ [Click trái / E / W] để THẢ DÂY khi gió giật mạnh (giảm lực căng tránh đứt dây > 25N).
+3. THẢ NÚT (hoặc giữ S / ↓) để CUỘN DÂY kéo diều bay lên cao.
+4. Bấm [Space / X] để Nhờ Na báo hướng đợt gió giật sắp tới (hồi 15s)!"
+autowrap_mode = 2
+
+[node name="GuideStartButton" type="Button" parent="HUD/GuideOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Bắt đầu thả diều [E / Click / A]"
+
+[node name="PauseOverlay" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -190.0
+offset_right = 260.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PauseOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/PauseOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 50
+text = "Tạm dừng"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Tiếp tục"
+
+[node name="PauseGuideButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Xem hướng dẫn"
+
+[node name="PauseRestartButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Chơi lại từ đầu"
+
+[node name="PauseExitButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Rời bờ đê"
+
+[node name="WinOverlay" type="PanelContainer" parent="HUD"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -170.0
+offset_right = 380.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Box_dark")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/WinOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="WinTitle" type="Label" parent="HUD/WinOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 54
+text = "Cánh diều bay cao!"
+horizontal_alignment = 1
+
+[node name="WinSummaryLabel" type="Label" parent="HUD/WinOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 36
+text = "Cánh diều đã bay cao rực rỡ trên bầu trời hoàng hôn!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/WinOverlay/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="WinFinishButton" type="Button" parent="HUD/WinOverlay/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Hoàn thành [E / A]"
+
+[node name="WinReplayButton" type="Button" parent="HUD/WinOverlay/VBox/Buttons"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.88, 1)
+theme_override_fonts/font = ExtResource("Font_vt")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("Box_btn")
+text = "Chơi lại"
+
+[node name="RestartFade" type="ColorRect" parent="HUD"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("A_amb")
+volume_db = -10.0
+
+[node name="SfxNa" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("A_na")
+volume_db = -6.0
+
+[node name="SfxSnap" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("A_snap")
+volume_db = -5.0
+
+[node name="SfxWin" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("A_win")
+volume_db = -4.0

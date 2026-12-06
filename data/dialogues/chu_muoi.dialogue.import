@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://edr58uetm0gd"
+path="res://.godot/imported/chu_muoi.dialogue-95369cd3f3d4714ce5e79c2e8b804996.tres"
+
+[deps]
+
+source_file="res://data/dialogues/chu_muoi.dialogue"
+dest_files=["res://.godot/imported/chu_muoi.dialogue-95369cd3f3d4714ce5e79c2e8b804996.tres"]
+
+[params]
+
+defaults=true

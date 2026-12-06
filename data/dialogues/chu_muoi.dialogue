@@ -1,0 +1,35 @@
+# Hội thoại của Chú Mười (Chủ tiệm tạp hóa đầu làng - Chương 2)
+
+~ start
+if chapter < 2:
+	=> idle_early
+elif not has_flag("ch2.met_chu_muoi"):
+	=> first_meet
+else:
+	=> repeat_talk
+
+~ idle_early
+Chú Mười: Ê cu cậu thành phố, rảnh ra quán chú uống trà đá nghen!
+=> END
+
+~ first_meet
+Chú Mười: Ê cu cậu thành phố! Bữa nay ra xóm đi dạo với bé An hả?
+An: Chú Mười ơi, Minh hết ngại rồi đó chú!
+- Dạ cháu chào chú Mười ạ.
+	Chú Mười: Haha, giọng nghe rắn rỏi rồi đó! Lại đây chú kể cho nghe chuyện hồi xưa.
+- Dạ... chú có chuyện gì vui không ạ?
+	Chú Mười: Có chứ! Hồi nhỏ ông nội cháu cũng hay chạy nhảy ngoài bờ đê giống tụi cháu vậy đó.
+do set_flag("ch2.met_chu_muoi", true)
+Chú Mười: Hồi xưa ông cháu cũng mê thả diều lắm, tự vót tre làm diều sáo kêu vi vu cả xóm!
+Chú Mười: À nãy tụi bé Tám chạy ra cánh đồng chơi diều, hình như vừa la oai oái ngoài đó kìa!
+An: Tụi mình chạy ra cánh đồng coi thử đi Minh!
+=> END
+
+~ repeat_talk
+if not has_flag("ch2.kite_rescued"):
+	Chú Mười: Đám bé Tám đang tụ tập ngoài cánh đồng bên trái đó cháu, ra coi tụi nó cần giúp gì không!
+elif not has_flag("ch2.kite_flown"):
+	Chú Mười: Gỡ được diều rồi hả? Ra bờ đê hoàng hôn phía phải cánh đồng thả là hết sẩy!
+else:
+	Chú Mười: Bữa nay xóm mình rộn ràng hẳn lên nhờ tụi cháu đó!
+=> END

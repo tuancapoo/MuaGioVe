@@ -4,7 +4,11 @@
 # Biến & hàm lấy từ autoload GameState (đã bật shortcut nên không cần ghi "GameState.").
 
 ~ start
-if is_quest_new("fix_pipe") and (current_map == "yard" or current_map == "garden"):
+if chapter == 2:
+    => chapter2_flow
+elif chapter >= 3:
+    => chapter2_idle
+elif is_quest_new("fix_pipe") and (current_map == "yard" or current_map == "garden"):
     => intro_pipe
 elif is_quest_done("fix_pipe"):
     => pipe_done
@@ -20,8 +24,6 @@ elif is_quest_active("fix_pipe"):
     => pipe_waiting
 elif current_map == "house" and time == "evening":
     => evening_house
-elif chapter >= 2:
-    => chapter2_idle
 elif time == "noon":
     => noon_idle
 else:
@@ -70,6 +72,23 @@ do set_flag("thanked_pipe")
 
 ~ evening_house
 Ông Nội: Tối rồi, vô rửa tay ăn cơm con.
+=> END
+
+~ chapter2_flow
+if not has_flag("ch2.met_ong_morning"):
+	Ông Nội: Dậy rồi hả Minh? Sáng nay trời mát lắm con.
+	Ông Nội: Hôm nay con đi một vòng quanh xóm chào hỏi hàng xóm nha, đừng ru rú trong phòng nữa.
+	Ông Nội: Ra ngoài ngõ có bà Sáu bánh, sang góc cây đa có chú Mười tạp hóa, rồi ghé cánh đồng chơi với tụi nhỏ.
+	Minh: Dạ vâng ạ! Con đi đây ông.
+	do set_flag("ch2.met_ong_morning", true)
+elif not has_flag("ch2.bakery_done"):
+	Ông Nội: Con ra xóm gặp bé An với bà Sáu bánh trước đi, coi bà có cần phụ gì không nghen con.
+elif not has_flag("ch2.kite_rescued"):
+	Ông Nội: Bánh bà Sáu thơm quá ha! Con ghé góc cây đa chào chú Mười rồi ra cánh đồng xem tụi bé Tám chơi gì ngoài đó nha.
+elif not has_flag("ch2.kite_flown"):
+	Ông Nội: Gỡ được diều rồi hả con? Ra Bờ đê hoàng hôn bên phải cánh đồng thả thử một vòng cho mát!
+else:
+	Ông Nội: Bữa nay con đi chơi vui không? Lát vô nhà ông cháu mình ăn cơm nghen.
 => END
 
 ~ chapter2_idle

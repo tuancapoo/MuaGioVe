@@ -27,6 +27,12 @@
 [ext_resource type="Texture2D" path="res://assets/maps/nha_minh_va_an/90_Tien_canh_truoc_duong.png" id="L23"]
 [ext_resource type="Script" path="res://world/transitions/map_exit.gd" id="T_exit"]
 [ext_resource type="Script" path="res://world/transitions/door.gd" id="T_door"]
+[ext_resource type="PackedScene" path="res://narrative/npc/npc.tscn" id="NPC_base"]
+[ext_resource type="Resource" path="res://data/npcs/an.tres" id="NPC_an_data"]
+[ext_resource type="PackedScene" path="res://narrative/npc/characters/ba_sau/ba_sau.tscn" id="NPC_basau"]
+[ext_resource type="PackedScene" path="res://gameplay/minigame/minigame_spot.tscn" id="MG_spot"]
+[ext_resource type="Texture2D" path="res://assets/objects/lo_banh_ba_sau.png" id="T_oven"]
+[ext_resource type="Script" path="res://world/areas/nha_minh_va_an/chapter2_an_greeting.gd" id="Ch2_an_greet"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ground"]
 size = Vector2(1736, 40)
@@ -148,7 +154,34 @@ position = Vector2(80, 314)
 
 [node name="NPCs" type="Node2D" parent="."]
 
+[node name="AnCh2Greet" parent="NPCs" instance=ExtResource("NPC_base")]
+position = Vector2(1290, 314)
+data = ExtResource("NPC_an_data")
+appear_condition = "chapter == 2 and not has_flag('ch2.met_an')"
+use_action_bar = false
+
+[node name="BaSau" parent="NPCs" instance=ExtResource("NPC_basau")]
+position = Vector2(742, 314)
+appear_condition = "chapter >= 2"
+
 [node name="Objects" type="Node2D" parent="."]
+
+[node name="BakeryOvenProp" type="Sprite2D" parent="Objects"]
+z_index = -1
+texture_filter = 1
+position = Vector2(636, 280)
+texture = ExtResource("T_oven")
+
+[node name="BakeryOvenSpot" parent="Objects" instance=ExtResource("MG_spot")]
+position = Vector2(636, 314)
+minigame_id = "bakery_oven"
+active_when = "chapter >= 2 and has_flag('ch2.met_ba_sau')"
+play_in_map = false
+prompt_text = "Trông lò bánh bà Sáu"
+prompt_offset = Vector2(0, -82)
+
+[node name="Chapter2AnGreeting" type="Node" parent="."]
+script = ExtResource("Ch2_an_greet")
 
 [node name="Collectibles" type="Node2D" parent="."]
 

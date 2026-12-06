@@ -1,0 +1,156 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/ba_sau/ba_sau_idle.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="f9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(512, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(640, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(768, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(896, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1024, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="w9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(1152, 128, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 4.0,
+"texture": SubResource("f0")
+}, {
+"duration": 4.0,
+"texture": SubResource("f1")
+}, {
+"duration": 4.0,
+"texture": SubResource("f2")
+}, {
+"duration": 4.0,
+"texture": SubResource("f3")
+}, {
+"duration": 4.0,
+"texture": SubResource("f4")
+}, {
+"duration": 4.0,
+"texture": SubResource("f5")
+}, {
+"duration": 4.0,
+"texture": SubResource("f6")
+}, {
+"duration": 4.0,
+"texture": SubResource("f7")
+}, {
+"duration": 4.0,
+"texture": SubResource("f8")
+}, {
+"duration": 4.0,
+"texture": SubResource("f9")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("w0")
+}, {
+"duration": 1.0,
+"texture": SubResource("w1")
+}, {
+"duration": 1.0,
+"texture": SubResource("w2")
+}, {
+"duration": 1.0,
+"texture": SubResource("w3")
+}, {
+"duration": 1.0,
+"texture": SubResource("w4")
+}, {
+"duration": 1.0,
+"texture": SubResource("w5")
+}, {
+"duration": 1.0,
+"texture": SubResource("w6")
+}, {
+"duration": 1.0,
+"texture": SubResource("w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("w8")
+}, {
+"duration": 1.0,
+"texture": SubResource("w9")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 10.5
+}]

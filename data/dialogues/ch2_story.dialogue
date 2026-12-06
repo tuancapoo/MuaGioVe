@@ -1,0 +1,19 @@
+# Cốt truyện Chương 2: Những câu chuyện bên hiên nhà
+
+~ ch2_morning_wakeup
+Minh: (Sáng hôm sau trời nắng dịu và gió thổi mát rượi...)
+Minh: (Ra phòng khách chào ông nội coi hôm nay ông dặn gì không.)
+=> END
+
+~ ch2_an_join
+An: Minh ơi! Bữa nay dậy sớm dữ ha!
+Minh: Ừ... ông bảo mình đi dạo quanh xóm chào hỏi mọi người.
+An: Trùng hợp quá, để tớ đi cùng giới thiệu cậu với hàng xóm nha!
+An: Bà Sáu bánh đang nấu bánh gần đây nè, lát mình ghé tiệm chú Mười rồi ra đồng luôn!
+- Đi thôi An!
+	An: Hehe, đi nào!
+- Lỡ người ta thấy mình ít nói thì sao?
+	An: Có tớ nói phụ cho, đừng lo!
+do set_flag("ch2.met_an", true)
+do npc_set("an", "following", true)
+=> END
